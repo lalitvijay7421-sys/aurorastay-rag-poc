@@ -1,0 +1,25 @@
+services:
+  backend:
+    build: ./backend
+    image: aurorastay-rag-backend:poc
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:?set OPENAI_API_KEY in your shell or .env}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com/v1}
+      GEN_MODEL: ${GEN_MODEL:-gpt-4o-mini}
+      TOP_K: ${TOP_K:-6}
+      MIN_SIMILARITY: ${MIN_SIMILARITY:-0.45}
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    image: aurorastay-rag-frontend:poc
+    environment:
+      BACKEND_URL: http://backend:5000
+    ports:
+      - "8501:8501"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped

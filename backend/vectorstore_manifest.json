@@ -1,0 +1,40 @@
+{
+  "collection": "aurorastay_policies",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "embedding_dim": 384,
+  "query_instruction": "Represent this sentence for searching relevant passages: ",
+  "distance": "cosine",
+  "chunk_size": 900,
+  "chunk_overlap": 150,
+  "default_top_k": 6,
+  "min_similarity": 0.45,
+  "generation_model": "gpt-4o-mini",
+  "n_chunks": 86,
+  "documents": [
+    {
+      "policy_code": "AS-01",
+      "title": "Booking Terms and Cancellation Policy",
+      "file": "aurorastay_booking_terms_and_cancellation_policy.pdf",
+      "chunks": 24
+    },
+    {
+      "policy_code": "AS-02",
+      "title": "Room and Property Information Guide",
+      "file": "aurorastay_room_and_property_information.pdf",
+      "chunks": 21
+    },
+    {
+      "policy_code": "AS-03",
+      "title": "Refunds and Additional Charges Guide",
+      "file": "aurorastay_refunds_and_additional_charges_guide.pdf",
+      "chunks": 18
+    },
+    {
+      "policy_code": "AS-04",
+      "title": "Guest Conduct, Accessibility, Safety, and Resolution Guidelines",
+      "file": "aurorastay_guest_conduct_accessibility_and_resolution_guidelines.pdf",
+      "chunks": 23
+    }
+  ],
+  "built_at_utc": "2026-12-19T11:17:51Z"
+}
